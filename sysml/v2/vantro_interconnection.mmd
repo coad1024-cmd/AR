@@ -1,0 +1,100 @@
+---
+config:
+  fontFamily: "Helvetica, Arial, sans-serif"
+  theme: base
+  themeCSS: ".edgeLabel rect { opacity: 1 !important; } .cluster-label .nodeLabel { text-align: center; }"
+  themeVariables:
+    fontFamily: "Helvetica, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#FFFFFF"
+    secondaryColor: "#FFFFFF"
+    tertiaryColor: "#FFFFFF"
+    background: "#FFFFFF"
+    primaryBorderColor: "#181818"
+    primaryTextColor: "#000000"
+    lineColor: "#181818"
+    textColor: "#000000"
+    noteBkgColor: "#FEFFDD"
+    noteBorderColor: "#181818"
+    noteTextColor: "#000000"
+    clusterBkg: "#FFFFFF"
+    clusterBorder: "#181818"
+    edgeLabelBackground: "#FFFFFF"
+---
+%% ARSystemV2::vantroInterconnection — interconnection rendering (render Views::asInterconnectionDiagram)
+%% not represented: state def ARSystemV2::VantroX1System::VantroEspressoMachine::BrewModes has no place in an interconnection rendering; it is not shown
+%% not represented: exhibit state ARSystemV2::VantroX1System::VantroEspressoMachine::brewModes has no place in an interconnection rendering; it is not shown
+flowchart LR
+  subgraph n0 ["`*«part»* **pcb**`"]
+    direction LR
+    n0.0["acOut"]
+    n0.1["ntcIn"]
+    n1("`*«attribute»*
+**vMains**`")
+    n2("`*«attribute»*
+**cx1_uF**`")
+    n3("`*«attribute»*
+**r1_kOhm**`")
+    n4("`*«attribute»*
+**r6_kOhm**`")
+    n5("`*«attribute»*
+**v3v3**`")
+    n6("`*«attribute»*
+**rNtcAt92C_kOhm**`")
+    n7("`*«attribute»*
+**bleedTau_s**`")
+    n8("`*«attribute»*
+**adcAt92C_V**`")
+    n9("`*«constraint»*
+**bleedLimit**`")
+    n10("`*«constraint»*
+**adcMidRange**`")
+  end
+  subgraph n11 ["`*«part»* **thermoblock**`"]
+    direction LR
+    n11.0["acIn"]
+    n11.1["waterIn"]
+    n11.3["ntcOut"]
+    n12("`*«attribute»*
+**vMains**`")
+    n13("`*«attribute»*
+**heaterOhm**`")
+    n14("`*«attribute»*
+**duty**`")
+    n15("`*«attribute»*
+**powerWatts**`")
+    n16("`*«attribute»*
+**brewTargetC**`")
+    n17("`*«attribute»*
+**klixonCutoffC**`")
+    n18("`*«constraint»*
+**cutoffSafe**`")
+  end
+  subgraph n19 ["`*«part»* **pump**`"]
+    direction LR
+    n19.0["hydOut"]
+    n20("`*«attribute»*
+**maxPressureBar**`")
+    n21("`*«attribute»*
+**opvCrackBar**`")
+    n22("`*«attribute»*
+**coilOhm**`")
+    n23("`*«attribute»*
+**has1N4007Diode**`")
+    n24("`*«constraint»*
+**opvWithinPump**`")
+  end
+  n25["`*«attribute def»*
+**StartHeatSig**`"]
+  n26["`*«attribute def»*
+**TargetTempReachedSig**`"]
+  n27["`*«attribute def»*
+**OverTempTripSig**`"]
+  n28["`*«attribute def»*
+**StopBrewSig**`"]
+  n0.0 === n11.0
+  n19.0 === n11.1
+  n11.3 === n0.1
+  linkStyle 0 stroke-width:3px
+  linkStyle 1 stroke-width:3px
+  linkStyle 2 stroke-width:3px

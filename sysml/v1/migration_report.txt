@@ -1,0 +1,101 @@
+# SysML v1 to v2 migration report: /home/hash/Hub/Projects/AR/sysml/v1/ar_system_v1.xmi
+# migrated 93 element(s): 86 mapped, 4 approximated, 3 unmapped (0 skipped as profile, library or notation-only content, 0 as model elements nothing refers to)
+
+## unmapped (3)
+«Unit» InstanceSpecification	V1Types::bar	_unit_bar	(units and quantity kinds are not migrated; use the SI and ISQ libraries; applied stereotypes «Unit»)
+«Unit» InstanceSpecification	V1Types::volt	_unit_volt	(units and quantity kinds are not migrated; use the SI and ISQ libraries; applied stereotypes «Unit»)
+	VantroX1System::BleedTimeLaw::tauEq	_rule_bleed	(opaque expression names tau_s, which nothing visible from VantroX1System::BleedTimeLaw is called (language SysML))
+
+## approximated (4)
+DataType	V1Types::Boolean	_vt_bool	-> ARSystemModelV1::V1Types::Boolean	(a UML data type without «ValueType» is written as an attribute def)
+«ValueType» DataType	V1Types::Pressure_Bar	_vt_bar	-> ARSystemModelV1::V1Types::Pressure_Bar	(a value type with a unit or quantity kind and no base type is written as ScalarValues::Real; «ValueType» unit = V1Types::bar has no v2 form)
+DataType	V1Types::Real	_vt_real	-> ARSystemModelV1::V1Types::Real	(a UML data type without «ValueType» is written as an attribute def)
+«ValueType» DataType	V1Types::Voltage_V	_vt_volt	-> ARSystemModelV1::V1Types::Voltage_V	(a value type with a unit or quantity kind and no base type is written as ScalarValues::Real; «ValueType» unit = V1Types::volt has no v2 form)
+
+## mapped (86)
+Model	ARSystemModelV1	_model	-> ARSystemModelV1	(written as package ARSystemModelV1)
+Package	GesturePhysicsSystem	_pkg_gesture	-> ARSystemModelV1::GesturePhysicsSystem
+«Requirement» Class	GesturePhysicsSystem::FistDwellSafetyReq	_req_dwell	-> ARSystemModelV1::GesturePhysicsSystem::FistDwellSafetyReq
+«Block» Class	GesturePhysicsSystem::GestureController	_blk_gesture	-> ARSystemModelV1::GesturePhysicsSystem::GestureController
+StateMachine	GesturePhysicsSystem::GestureController::GestureModes	_sm_gesture	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes
+	GesturePhysicsSystem::GestureController::GestureModes::main	_sm_g_reg	(the one region is written as the body of its owner)
+State	GesturePhysicsSystem::GestureController::GestureModes::main::ClutchedOrbit	_sg_orbit	-> ClutchedOrbit
+	GesturePhysicsSystem::GestureController::GestureModes::main::FistDwellComplete	_tg_7	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::FistDwellComplete
+State	GesturePhysicsSystem::GestureController::GestureModes::main::FistDwellHold	_sg_fist_dwell	-> FistDwellHold
+	GesturePhysicsSystem::GestureController::GestureModes::main::FistStart	_tg_6	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::FistStart
+	GesturePhysicsSystem::GestureController::GestureModes::main::HandDetected	_tg_1	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::HandDetected
+State	GesturePhysicsSystem::GestureController::GestureModes::main::Hover	_sg_hover	-> Hover
+State	GesturePhysicsSystem::GestureController::GestureModes::main::Idle	_sg_idle	-> Idle
+	GesturePhysicsSystem::GestureController::GestureModes::main::OpenPalm	_tg_4	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::OpenPalm
+State	GesturePhysicsSystem::GestureController::GestureModes::main::PinchGrab	_sg_pinch	-> PinchGrab
+	GesturePhysicsSystem::GestureController::GestureModes::main::PinchLock	_tg_2	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::PinchLock
+	GesturePhysicsSystem::GestureController::GestureModes::main::PinchRelease	_tg_3	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::PinchRelease
+	GesturePhysicsSystem::GestureController::GestureModes::main::SecondHand	_tg_5	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::GestureModes::main::SecondHand
+State	GesturePhysicsSystem::GestureController::GestureModes::main::TriggerReassemble	_sg_reassemble	-> TriggerReassemble
+State	GesturePhysicsSystem::GestureController::GestureModes::main::TwoHandExplode	_sg_explode	-> TwoHandExplode
+	GesturePhysicsSystem::GestureController::fistDwellThreshold_s	_g_dwell	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::fistDwellThreshold_s
+	GesturePhysicsSystem::GestureController::oneEuroMinCutoff_Hz	_g_mincut	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::oneEuroMinCutoff_Hz
+	GesturePhysicsSystem::GestureController::palmScale	_g_spalm	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::palmScale
+	GesturePhysicsSystem::GestureController::pinchLockRatio	_g_lock	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::pinchLockRatio
+	GesturePhysicsSystem::GestureController::pinchMetricDist	_g_dpinch	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::pinchMetricDist
+	GesturePhysicsSystem::GestureController::pinchRatio	_g_rpinch	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::pinchRatio
+	GesturePhysicsSystem::GestureController::pinchReleaseRatio	_g_rel	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::pinchReleaseRatio
+«Requirement» Class	GesturePhysicsSystem::PinchHysteresisReq	_req_hyst	-> ARSystemModelV1::GesturePhysicsSystem::PinchHysteresisReq
+«Satisfy» Abstraction	GesturePhysicsSystem::satisfyDwell	_sat_dwell	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::satisfyDwell
+«Satisfy» Abstraction	GesturePhysicsSystem::satisfyHyst	_sat_hyst	-> ARSystemModelV1::GesturePhysicsSystem::GestureController::satisfyHyst
+Package	V1Types	_pkg_types	-> ARSystemModelV1::V1Types
+«ValueType» DataType	V1Types::Capacitance_uF	_vt_farad	-> ARSystemModelV1::V1Types::Capacitance_uF
+«ValueType» DataType	V1Types::Power_W	_vt_watt	-> ARSystemModelV1::V1Types::Power_W
+«ValueType» DataType	V1Types::Resistance_Ohm	_vt_ohm	-> ARSystemModelV1::V1Types::Resistance_Ohm
+«ValueType» DataType	V1Types::Time_s	_vt_sec	-> ARSystemModelV1::V1Types::Time_s
+Package	VantroX1System	_pkg_vantro	-> ARSystemModelV1::VantroX1System
+«InterfaceBlock» Class	VantroX1System::AC230VPort	_if_ac	-> ARSystemModelV1::VantroX1System::AC230VPort
+«Requirement» Class	VantroX1System::BleedDischargeReq	_req_bleed	-> ARSystemModelV1::VantroX1System::BleedDischargeReq
+«ConstraintBlock» Class	VantroX1System::BleedTimeLaw	_cb_bleed	-> ARSystemModelV1::VantroX1System::BleedTimeLaw
+	VantroX1System::BleedTimeLaw::c_uF	_cb_b_c	-> ARSystemModelV1::VantroX1System::BleedTimeLaw::c_uF
+	VantroX1System::BleedTimeLaw::r_kOhm	_cb_b_r	-> ARSystemModelV1::VantroX1System::BleedTimeLaw::r_kOhm
+	VantroX1System::BleedTimeLaw::tau_s	_cb_b_tau	-> ARSystemModelV1::VantroX1System::BleedTimeLaw::tau_s
+«Requirement» Class	VantroX1System::BrewPressureCapReq	_req_pressure	-> ARSystemModelV1::VantroX1System::BrewPressureCapReq
+«InterfaceBlock» Class	VantroX1System::HydraulicPort	_if_hyd	-> ARSystemModelV1::VantroX1System::HydraulicPort
+«Block» Class	VantroX1System::MainControlPCB	_blk_pcb	-> ARSystemModelV1::VantroX1System::MainControlPCB
+Port	VantroX1System::MainControlPCB::acOut	_pcb_port_ac	-> ARSystemModelV1::VantroX1System::MainControlPCB::acOut
+	VantroX1System::MainControlPCB::bleedTau_s	_pcb_bleed	-> ARSystemModelV1::VantroX1System::MainControlPCB::bleedTau_s
+	VantroX1System::MainControlPCB::cx1_uF	_pcb_cx1	-> ARSystemModelV1::VantroX1System::MainControlPCB::cx1_uF
+Port	VantroX1System::MainControlPCB::ntcIn	_pcb_port_ntc	-> ARSystemModelV1::VantroX1System::MainControlPCB::ntcIn
+	VantroX1System::MainControlPCB::r1_kOhm	_pcb_r1	-> ARSystemModelV1::VantroX1System::MainControlPCB::r1_kOhm
+	VantroX1System::MainControlPCB::r6_kOhm	_pcb_r6	-> ARSystemModelV1::VantroX1System::MainControlPCB::r6_kOhm
+	VantroX1System::MainControlPCB::v3v3	_pcb_v33	-> ARSystemModelV1::VantroX1System::MainControlPCB::v3v3
+	VantroX1System::MainControlPCB::vMains	_pcb_vmains	-> ARSystemModelV1::VantroX1System::MainControlPCB::vMains
+«InterfaceBlock» Class	VantroX1System::ThermalSensePort	_if_ntc	-> ARSystemModelV1::VantroX1System::ThermalSensePort
+«Block» Class	VantroX1System::ThermoblockHeater	_blk_tb	-> ARSystemModelV1::VantroX1System::ThermoblockHeater
+Port	VantroX1System::ThermoblockHeater::acIn	_tb_port_ac	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::acIn
+	VantroX1System::ThermoblockHeater::blockTempC	_tb_t	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::blockTempC
+Port	VantroX1System::ThermoblockHeater::brewOut	_tb_port_hyd_out	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::brewOut
+	VantroX1System::ThermoblockHeater::heaterOhm	_tb_r	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::heaterOhm
+	VantroX1System::ThermoblockHeater::klixonCutoffC	_tb_cut	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::klixonCutoffC
+Port	VantroX1System::ThermoblockHeater::ntcOut	_tb_port_ntc	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::ntcOut
+	VantroX1System::ThermoblockHeater::powerWatts	_tb_p	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::powerWatts
+Port	VantroX1System::ThermoblockHeater::waterIn	_tb_port_hyd_in	-> ARSystemModelV1::VantroX1System::ThermoblockHeater::waterIn
+«Block» Class	VantroX1System::VantroEspressoMachine	_blk_machine	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine
+StateMachine	VantroX1System::VantroEspressoMachine::BrewModes	_sm_brew	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::BrewModes
+	VantroX1System::VantroEspressoMachine::BrewModes::main	_sm_brew_reg	(the one region is written as the body of its owner)
+State	VantroX1System::VantroEspressoMachine::BrewModes::main::Brewing	_s_brew	-> Brewing
+	VantroX1System::VantroEspressoMachine::BrewModes::main::OverTempTrip	_tr_3	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::BrewModes::main::OverTempTrip
+State	VantroX1System::VantroEspressoMachine::BrewModes::main::Preheating	_s_heat	-> Preheating
+	VantroX1System::VantroEspressoMachine::BrewModes::main::ReadyToBrew	_tr_2	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::BrewModes::main::ReadyToBrew
+State	VantroX1System::VantroEspressoMachine::BrewModes::main::Standby	_s_standby	-> Standby
+	VantroX1System::VantroEspressoMachine::BrewModes::main::StartHeat	_tr_1	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::BrewModes::main::StartHeat
+State	VantroX1System::VantroEspressoMachine::BrewModes::main::ThermalFaultCutoff	_s_fault	-> ThermalFaultCutoff
+	VantroX1System::VantroEspressoMachine::mainsToHeater	_conn_ac	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::mainsToHeater
+	VantroX1System::VantroEspressoMachine::ntcFeedback	_conn_ntc	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::ntcFeedback
+	VantroX1System::VantroEspressoMachine::pcb	_m_pcb	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::pcb
+	VantroX1System::VantroEspressoMachine::pump	_m_pmp	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::pump
+	VantroX1System::VantroEspressoMachine::pumpToHeater	_conn_hyd	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::pumpToHeater
+	VantroX1System::VantroEspressoMachine::thermoblock	_m_tb	-> ARSystemModelV1::VantroX1System::VantroEspressoMachine::thermoblock
+«Block» Class	VantroX1System::VibrationPump	_blk_pump	-> ARSystemModelV1::VantroX1System::VibrationPump
+	VantroX1System::VibrationPump::has1N4007Diode	_pmp_diode	-> ARSystemModelV1::VantroX1System::VibrationPump::has1N4007Diode
+Port	VantroX1System::VibrationPump::hydOut	_pmp_port_hyd	-> ARSystemModelV1::VantroX1System::VibrationPump::hydOut
+	VantroX1System::VibrationPump::maxPressureBar	_pmp_max	-> ARSystemModelV1::VantroX1System::VibrationPump::maxPressureBar
+	VantroX1System::VibrationPump::opvCrackBar	_pmp_opv	-> ARSystemModelV1::VantroX1System::VibrationPump::opvCrackBar
+«Satisfy» Abstraction	VantroX1System::satisfyBleed	_sat_bleed	-> ARSystemModelV1::VantroX1System::MainControlPCB::satisfyBleed
+«Satisfy» Abstraction	VantroX1System::satisfyPressure	_sat_press	-> ARSystemModelV1::VantroX1System::VibrationPump::satisfyPressure

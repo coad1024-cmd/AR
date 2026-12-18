@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001"
+         xmlns:uml="http://www.omg.org/spec/UML/20131001"
+         xmlns:SysML="http://www.omg.org/spec/SysML/20150709/SysML">
+  <uml:Model xmi:id="_model" name="ARSystemModelV1">
+
+    <!-- Primitive / ValueTypes & Units (SysML v1 style) -->
+    <packagedElement xmi:type="uml:Package" xmi:id="_pkg_types" name="V1Types">
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_real" name="Real"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_bool" name="Boolean"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_volt" name="Voltage_V"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_ohm" name="Resistance_Ohm"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_farad" name="Capacitance_uF"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_watt" name="Power_W"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_bar" name="Pressure_Bar"/>
+      <packagedElement xmi:type="uml:DataType" xmi:id="_vt_sec" name="Time_s"/>
+      <packagedElement xmi:type="uml:InstanceSpecification" xmi:id="_unit_volt" name="volt"/>
+      <packagedElement xmi:type="uml:InstanceSpecification" xmi:id="_unit_bar" name="bar"/>
+    </packagedElement>
+
+    <!-- Domain 1: Vantro X1 Coupled System -->
+    <packagedElement xmi:type="uml:Package" xmi:id="_pkg_vantro" name="VantroX1System">
+
+      <!-- InterfaceBlocks for Ports -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_if_ac" name="AC230VPort"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_if_hyd" name="HydraulicPort"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_if_ntc" name="ThermalSensePort"/>
+
+      <!-- Main Control PCB Block -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_blk_pcb" name="MainControlPCB">
+        <ownedAttribute xmi:id="_pcb_vmains" name="vMains" type="_vt_volt"/>
+        <ownedAttribute xmi:id="_pcb_cx1" name="cx1_uF" type="_vt_farad"/>
+        <ownedAttribute xmi:id="_pcb_r1" name="r1_kOhm" type="_vt_ohm"/>
+        <ownedAttribute xmi:id="_pcb_r6" name="r6_kOhm" type="_vt_ohm"/>
+        <ownedAttribute xmi:id="_pcb_v33" name="v3v3" type="_vt_volt"/>
+        <ownedAttribute xmi:id="_pcb_bleed" name="bleedTau_s" type="_vt_sec"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_pcb_port_ac" name="acOut" type="_if_ac" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_pcb_port_ntc" name="ntcIn" type="_if_ntc" aggregation="composite"/>
+      </packagedElement>
+
+      <!-- 1500W Thermoblock Block -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_blk_tb" name="ThermoblockHeater">
+        <ownedAttribute xmi:id="_tb_r" name="heaterOhm" type="_vt_ohm"/>
+        <ownedAttribute xmi:id="_tb_p" name="powerWatts" type="_vt_watt"/>
+        <ownedAttribute xmi:id="_tb_t" name="blockTempC" type="_vt_real"/>
+        <ownedAttribute xmi:id="_tb_cut" name="klixonCutoffC" type="_vt_real"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_tb_port_ac" name="acIn" type="_if_ac" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_tb_port_hyd_in" name="waterIn" type="_if_hyd" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_tb_port_hyd_out" name="brewOut" type="_if_hyd" aggregation="composite"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_tb_port_ntc" name="ntcOut" type="_if_ntc" aggregation="composite"/>
+      </packagedElement>
+
+      <!-- 20-Bar Pump Block -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_blk_pump" name="VibrationPump">
+        <ownedAttribute xmi:id="_pmp_max" name="maxPressureBar" type="_vt_bar"/>
+        <ownedAttribute xmi:id="_pmp_opv" name="opvCrackBar" type="_vt_bar"/>
+        <ownedAttribute xmi:id="_pmp_diode" name="has1N4007Diode" type="_vt_bool"/>
+        <ownedAttribute xmi:type="uml:Port" xmi:id="_pmp_port_hyd" name="hydOut" type="_if_hyd" aggregation="composite"/>
+      </packagedElement>
+
+      <!-- Whole EspressoMachine System Block -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_blk_machine" name="VantroEspressoMachine">
+        <ownedAttribute xmi:id="_m_pcb" name="pcb" type="_blk_pcb" aggregation="composite"/>
+        <ownedAttribute xmi:id="_m_tb" name="thermoblock" type="_blk_tb" aggregation="composite"/>
+        <ownedAttribute xmi:id="_m_pmp" name="pump" type="_blk_pump" aggregation="composite"/>
+        <ownedConnector xmi:id="_conn_ac" name="mainsToHeater">
+          <end xmi:id="_conn_ac_e1" partWithPort="_m_pcb" role="_pcb_port_ac"/>
+          <end xmi:id="_conn_ac_e2" partWithPort="_m_tb" role="_tb_port_ac"/>
+        </ownedConnector>
+        <ownedConnector xmi:id="_conn_hyd" name="pumpToHeater">
+          <end xmi:id="_conn_hyd_e1" partWithPort="_m_pmp" role="_pmp_port_hyd"/>
+          <end xmi:id="_conn_hyd_e2" partWithPort="_m_tb" role="_tb_port_hyd_in"/>
+        </ownedConnector>
+        <ownedConnector xmi:id="_conn_ntc" name="ntcFeedback">
+          <end xmi:id="_conn_ntc_e1" partWithPort="_m_tb" role="_tb_port_ntc"/>
+          <end xmi:id="_conn_ntc_e2" partWithPort="_m_pcb" role="_pcb_port_ntc"/>
+        </ownedConnector>
+
+        <!-- SysML v1 StateMachine -->
+        <ownedBehavior xmi:type="uml:StateMachine" xmi:id="_sm_brew" name="BrewModes">
+          <region xmi:id="_sm_brew_reg" name="main">
+            <subvertex xmi:type="uml:Pseudostate" xmi:id="_s_init" kind="initial"/>
+            <subvertex xmi:type="uml:State" xmi:id="_s_standby" name="Standby"/>
+            <subvertex xmi:type="uml:State" xmi:id="_s_heat" name="Preheating"/>
+            <subvertex xmi:type="uml:State" xmi:id="_s_brew" name="Brewing"/>
+            <subvertex xmi:type="uml:State" xmi:id="_s_fault" name="ThermalFaultCutoff"/>
+            <transition xmi:id="_tr_0" source="_s_init" target="_s_standby"/>
+            <transition xmi:id="_tr_1" name="StartHeat" source="_s_standby" target="_s_heat"/>
+            <transition xmi:id="_tr_2" name="ReadyToBrew" source="_s_heat" target="_s_brew"/>
+            <transition xmi:id="_tr_3" name="OverTempTrip" source="_s_heat" target="_s_fault"/>
+          </region>
+        </ownedBehavior>
+      </packagedElement>
+
+      <!-- Parametric ConstraintBlocks -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_cb_bleed" name="BleedTimeLaw">
+        <ownedAttribute xmi:id="_cb_b_r" name="r_kOhm" type="_vt_ohm"/>
+        <ownedAttribute xmi:id="_cb_b_c" name="c_uF" type="_vt_farad"/>
+        <ownedAttribute xmi:id="_cb_b_tau" name="tau_s" type="_vt_sec"/>
+        <ownedRule xmi:id="_rule_bleed" name="tauEq">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_oe_bleed">
+            <language>SysML</language>
+            <body>tau_s == (r_kOhm * 1000.0) * (c_uF * 0.000001)</body>
+          </specification>
+        </ownedRule>
+      </packagedElement>
+
+      <!-- Requirements -->
+      <packagedElement xmi:type="uml:Class" xmi:id="_req_bleed" name="BleedDischargeReq"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_req_pressure" name="BrewPressureCapReq"/>
+
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_sat_bleed" name="satisfyBleed" client="_blk_pcb" supplier="_req_bleed"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_sat_press" name="satisfyPressure" client="_blk_pump" supplier="_req_pressure"/>
+    </packagedElement>
+
+    <!-- Domain 2: AR Gesture Physics Engine -->
+    <packagedElement xmi:type="uml:Package" xmi:id="_pkg_gesture" name="GesturePhysicsSystem">
+
+      <packagedElement xmi:type="uml:Class" xmi:id="_blk_gesture" name="GestureController">
+        <ownedAttribute xmi:id="_g_spalm" name="palmScale" type="_vt_real"/>
+        <ownedAttribute xmi:id="_g_dpinch" name="pinchMetricDist" type="_vt_real"/>
+        <ownedAttribute xmi:id="_g_rpinch" name="pinchRatio" type="_vt_real"/>
+        <ownedAttribute xmi:id="_g_lock" name="pinchLockRatio" type="_vt_real"/>
+        <ownedAttribute xmi:id="_g_rel" name="pinchReleaseRatio" type="_vt_real"/>
+        <ownedAttribute xmi:id="_g_dwell" name="fistDwellThreshold_s" type="_vt_sec"/>
+        <ownedAttribute xmi:id="_g_mincut" name="oneEuroMinCutoff_Hz" type="_vt_real"/>
+
+        <ownedBehavior xmi:type="uml:StateMachine" xmi:id="_sm_gesture" name="GestureModes">
+          <region xmi:id="_sm_g_reg" name="main">
+            <subvertex xmi:type="uml:Pseudostate" xmi:id="_sg_init" kind="initial"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_idle" name="Idle"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_hover" name="Hover"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_pinch" name="PinchGrab"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_orbit" name="ClutchedOrbit"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_explode" name="TwoHandExplode"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_fist_dwell" name="FistDwellHold"/>
+            <subvertex xmi:type="uml:State" xmi:id="_sg_reassemble" name="TriggerReassemble"/>
+            <transition xmi:id="_tg_0" source="_sg_init" target="_sg_idle"/>
+            <transition xmi:id="_tg_1" name="HandDetected" source="_sg_idle" target="_sg_hover"/>
+            <transition xmi:id="_tg_2" name="PinchLock" source="_sg_hover" target="_sg_pinch"/>
+            <transition xmi:id="_tg_3" name="PinchRelease" source="_sg_pinch" target="_sg_hover"/>
+            <transition xmi:id="_tg_4" name="OpenPalm" source="_sg_hover" target="_sg_orbit"/>
+            <transition xmi:id="_tg_5" name="SecondHand" source="_sg_hover" target="_sg_explode"/>
+            <transition xmi:id="_tg_6" name="FistStart" source="_sg_hover" target="_sg_fist_dwell"/>
+            <transition xmi:id="_tg_7" name="FistDwellComplete" source="_sg_fist_dwell" target="_sg_reassemble"/>
+          </region>
+        </ownedBehavior>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="_req_hyst" name="PinchHysteresisReq"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_req_dwell" name="FistDwellSafetyReq"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_sat_hyst" name="satisfyHyst" client="_blk_gesture" supplier="_req_hyst"/>
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_sat_dwell" name="satisfyDwell" client="_blk_gesture" supplier="_req_dwell"/>
+    </packagedElement>
+
+  </uml:Model>
+
+  <!-- SysML v1 Stereotype Applications -->
+  <SysML:ValueType xmi:id="_svt_volt" base_DataType="_vt_volt" unit="_unit_volt"/>
+  <SysML:ValueType xmi:id="_svt_bar" base_DataType="_vt_bar" unit="_unit_bar"/>
+  <SysML:ValueType xmi:id="_svt_ohm" base_DataType="_vt_ohm"/>
+  <SysML:ValueType xmi:id="_svt_farad" base_DataType="_vt_farad"/>
+  <SysML:ValueType xmi:id="_svt_watt" base_DataType="_vt_watt"/>
+  <SysML:ValueType xmi:id="_svt_sec" base_DataType="_vt_sec"/>
+  <SysML:Unit xmi:id="_su_volt" base_InstanceSpecification="_unit_volt"/>
+  <SysML:Unit xmi:id="_su_bar" base_InstanceSpecification="_unit_bar"/>
+
+  <SysML:InterfaceBlock xmi:id="_sif_ac" base_Class="_if_ac"/>
+  <SysML:InterfaceBlock xmi:id="_sif_hyd" base_Class="_if_hyd"/>
+  <SysML:InterfaceBlock xmi:id="_sif_ntc" base_Class="_if_ntc"/>
+
+  <SysML:Block xmi:id="_sb_pcb" base_Class="_blk_pcb"/>
+  <SysML:Block xmi:id="_sb_tb" base_Class="_blk_tb"/>
+  <SysML:Block xmi:id="_sb_pmp" base_Class="_blk_pump"/>
+  <SysML:Block xmi:id="_sb_mach" base_Class="_blk_machine"/>
+  <SysML:Block xmi:id="_sb_gest" base_Class="_blk_gesture"/>
+
+  <SysML:ConstraintBlock xmi:id="_scb_bleed" base_Class="_cb_bleed"/>
+  <SysML:Requirement xmi:id="_sr_bleed" base_Class="_req_bleed" id="REQ-PWR-01" text="X2 capacitor bleed time constant tau must be &lt;= 1.0 s."/>
+  <SysML:Requirement xmi:id="_sr_press" base_Class="_req_pressure" id="REQ-HYD-01" text="OPV crack pressure must stay &lt;= pump max pressure (20 bar)."/>
+  <SysML:Requirement xmi:id="_sr_hyst" base_Class="_req_hyst" id="REQ-GST-01" text="Pinch release ratio must exceed pinch lock ratio by &gt;= 0.12 palm-widths."/>
+  <SysML:Requirement xmi:id="_sr_dwell" base_Class="_req_dwell" id="REQ-GST-02" text="Fist reassembly must require dwell &gt;= 0.40 s to prevent 1-frame wipeouts."/>
+
+  <SysML:Satisfy xmi:id="_ss_bleed" base_Abstraction="_sat_bleed"/>
+  <SysML:Satisfy xmi:id="_ss_press" base_Abstraction="_sat_press"/>
+  <SysML:Satisfy xmi:id="_ss_hyst" base_Abstraction="_sat_hyst"/>
+  <SysML:Satisfy xmi:id="_ss_dwell" base_Abstraction="_sat_dwell"/>
+</xmi:XMI>
